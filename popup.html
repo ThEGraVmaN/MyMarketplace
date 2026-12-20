@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 375px;
+      margin: 0;
+      padding: 12px;
+      background: #18191a;
+      color: #e4e6eb;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .title-group { display: flex; align-items: center; gap: 8px; }
+    h2 { font-size: 16px; margin: 0; }
+    .badge { font-size: 10px; background: #2d88ff26; color: #4599ff; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+    .switch-wrap { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #b0b3b8; }
+    .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #4e4f50; transition: 0.2s; border-radius: 20px; }
+    .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background: white; transition: 0.2s; border-radius: 50%; }
+    input:checked + .slider { background: #31a24c; }
+    input:checked + .slider:before { transform: translateX(16px); }
+
+    .panel { background: #242526; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 12px; transition: opacity 0.2s; }
+    .panel.paused { opacity: 0.45; }
+
+    /* Quick Search Launcher */
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .pill-btn {
+      background: #3a3b3c; border: 1px solid #4e4f50; color: #e4e6eb;
+      font-size: 10px; padding: 3px 7px; border-radius: 12px; cursor: pointer;
+    }
+    .pill-btn:hover { background: #4599ff; border-color: #4599ff; color: #fff; }
+
+    label.check { display: flex; align-items: center; gap: 7px; margin: 4px 0; cursor: pointer; font-size: 11.5px; }
+    .field { margin-top: 8px; }
+    .field-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .field label { color: #b0b3b8; font-size: 11px; }
+    .helper-group { display: flex; gap: 8px; }
+    .helper-link { background: none; border: none; color: #4599ff; cursor: pointer; font-size: 10px; padding: 0; }
+    .helper-link:hover { text-decoration: underline; }
+
+    input[type="text"], input[type="number"] {
+      width: 100%; box-sizing: border-box; background: #3a3b3c; border: 1px solid #4e4f50;
+      color: #e4e6eb; padding: 5px 8px; border-radius: 5px; font-size: 12px;
+    }
+    input::placeholder { color: #7c8085; font-style: italic; }
+    input:focus { outline: none; border-color: #4599ff; }
+    .row-2 { display: flex; gap: 6px; }
+
+    .history-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #b0b3b8; margin-bottom: 6px; }
+    button.clear-btn { background: none; border: none; color: #4599ff; cursor: pointer; font-size: 12px; padding: 0; }
+    #history-list { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .item-card { display: flex; gap: 10px; background: #242526; padding: 6px; border-radius: 6px; text-decoration: none; color: inherit; align-items: center; }
+    .item-card:hover { background: #3a3b3c; }
+    .item-card img { width: 38px; height: 38px; object-fit: cover; border-radius: 4px; background: #3a3b3c; flex-shrink: 0; }
+    .item-info { overflow: hidden; }
+    .item-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-meta { font-size: 11px; color: #b0b3b8; margin-top: 2px; }
+    .source-tag { display: inline-block; background: #3a3b3c; color: #e4e6eb; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-right: 4px; }
+    .footer { margin-top: 8px; text-align: center; font-size: 10.5px; color: #8a8d91; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-group">
+      <h2>MyMarketplace</h2>
+      <span class="badge">v2.0</span>
+    </div>
+    <div class="switch-wrap">
+      <span id="statusText">Active</span>
+      <label class="switch" title="Pause or resume all filters">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Per-Site Quick Search Launcher -->
+  <div class="panel">
+    <input type="text" id="quickQuery" placeholder="Quick search across sites (e.g. HP ProBook 6560b)..." />
+    <div class="quick-pills" id="quickPills"></div>
+  </div>
+
+  <!-- Dynamic User Filter Controls -->
+  <div class="panel" id="filterPanel">
+    <label class="check"><input type="checkbox" id="hideFurtherAway" /> Hide "Further away" / fuzzy match sections</label>
+    <label class="check"><input type="checkbox" id="hideSponsored" /> Hide Sponsored / Top Ads / Promoted</label>
+    <label class="check"><input type="checkbox" id="hideEbayRanges" /> Hide eBay multi-price ranges ("$1 to $99")</label>
+    <label class="check"><input type="checkbox" id="walmartFirstPartyOnly" /> Walmart: Hide 3rd-party marketplace sellers</label>
+    <label class="check"><input type="checkbox" id="dedupeCraigslist" /> Craigslist: Deduplicate relisted spam</label>
+    <label class="check"><input type="checkbox" id="enforceExactSort" /> Enforce Exact Match & Newest</label>
+    <label class="check"><input type="checkbox" id="suppressAppPrompts" /> Block "Open in App" & spin-wheel popups</label>
+
+    <div class="field">
+      <div class="field-label-row"><label>Must include words (comma-separated):</label></div>
+      <input type="text" id="mustInclude" placeholder="e.g. probook, 6460b, ssd, 16gb" />
+    </div>
+
+    <div class="field">
+      <div class="field-label-row">
+        <label>Hide listings containing:</label>
+        <div class="helper-group">
+          <button type="button" class="helper-link" id="fillCommonJunk">+ Common junk</button>
+          <button type="button" class="helper-link" id="fillBaitWords">+ Bait parts</button>
+        </div>
+      </div>
+      <input type="text" id="excludeWords" placeholder="e.g. iso, wanted, broken, case only, cable only" />
+    </div>
+
+    <div class="field">
+      <div class="field-label-row"><label>Allowed cities / regions only:</label></div>
+      <input type="text" id="allowedCities" placeholder="e.g. hamilton, burlington, ontario, canada" />
+    </div>
+
+    <div class="field">
+      <div class="field-label-row"><label>Strict Price Range & Alibaba Max MOQ:</label></div>
+      <div class="row-2">
+        <input type="number" id="minPrice" placeholder="Min $" />
+        <input type="number" id="maxPrice" placeholder="Max $" />
+        <input type="number" id="maxMoq" placeholder="Max MOQ" title="Alibaba Max Minimum Order Quantity" />
+      </div>
+    </div>
+  </div>
+
+  <div class="history-header">
+    <span>Recently Viewed (All Sites)</span>
+    <button class="clear-btn" id="clearHistory">Clear</button>
+  </div>
+
+  <div id="history-list"></div>
+
+  <div class="footer">13 Platforms &bull; 100% Local &bull; User-Controlled</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

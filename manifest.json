@@ -1,0 +1,110 @@
+{
+  "manifest_version": 3,
+  "name": "MyMarketplace",
+  "version": "2.0.0",
+  "description": "Filter sponsored ads, out-of-area results, and keyword bait across 13 marketplaces—plus quick multi-site search & history.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MyMarketplace"
+  },
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://*.amazon.ca/*", "https://*.amazon.com/*", "https://*.amazon.co.uk/*", "https://*.amazon.de/*", "https://*.amazon.fr/*", "https://*.amazon.it/*", "https://*.amazon.es/*", "https://*.amazon.com.au/*", "https://*.amazon.co.jp/*", "https://*.amazon.in/*",
+    "https://*.kijiji.ca/*", "https://*.kijiji.it/*", "https://*.kleinanzeigen.de/*",
+    "https://*.ebay.ca/*", "https://*.ebay.com/*", "https://*.ebay.co.uk/*", "https://*.ebay.de/*", "https://*.ebay.fr/*", "https://*.ebay.it/*", "https://*.ebay.es/*", "https://*.ebay.com.au/*", "https://*.ebay.at/*",
+    "https://*.aliexpress.com/*", "https://*.aliexpress.us/*", "https://*.aliexpress.ru/*",
+    "https://*.alibaba.com/*",
+    "https://*.temu.com/*",
+    "https://*.craigslist.org/*",
+    "https://*.craigslist.com/*",
+    "https://*.karrotmarket.com/*",
+    "https://*.poshmark.ca/*", "https://*.poshmark.com/*", "https://*.poshmark.co.uk/*", "https://*.poshmark.com.au/*",
+    "https://*.depop.com/*",
+    "https://*.etsy.com/*",
+    "https://*.walmart.ca/*", "https://*.walmart.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*"],
+      "js": ["shared/core.js", "sites/facebook.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.amazon.ca/*", "https://*.amazon.com/*", "https://*.amazon.co.uk/*", "https://*.amazon.de/*",
+        "https://*.amazon.fr/*", "https://*.amazon.it/*", "https://*.amazon.es/*", "https://*.amazon.com.au/*",
+        "https://*.amazon.co.jp/*", "https://*.amazon.in/*"
+      ],
+      "js": ["shared/core.js", "sites/amazon.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.kijiji.ca/*", "https://*.kijiji.it/*", "https://*.kleinanzeigen.de/*"],
+      "js": ["shared/core.js", "sites/kijiji.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.ebay.ca/*", "https://*.ebay.com/*", "https://*.ebay.co.uk/*", "https://*.ebay.de/*",
+        "https://*.ebay.fr/*", "https://*.ebay.it/*", "https://*.ebay.es/*", "https://*.ebay.com.au/*", "https://*.ebay.at/*"
+      ],
+      "js": ["shared/core.js", "sites/ebay.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.aliexpress.com/*", "https://*.aliexpress.us/*", "https://*.aliexpress.ru/*"],
+      "js": ["shared/core.js", "sites/aliexpress.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.alibaba.com/*"],
+      "js": ["shared/core.js", "sites/alibaba.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.temu.com/*"],
+      "js": ["shared/core.js", "sites/temu.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.craigslist.org/*", "https://*.craigslist.com/*"],
+      "js": ["shared/core.js", "sites/craigslist.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.karrotmarket.com/*"],
+      "js": ["shared/core.js", "sites/karrot.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.poshmark.ca/*", "https://*.poshmark.com/*", "https://*.poshmark.co.uk/*", "https://*.poshmark.com.au/*", "https://*.depop.com/*"],
+      "js": ["shared/core.js", "sites/poshmark_depop.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.etsy.com/*"],
+      "js": ["shared/core.js", "sites/etsy.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.walmart.ca/*", "https://*.walmart.com/*"],
+      "js": ["shared/core.js", "sites/walmart.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mymarketplace@local.extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
