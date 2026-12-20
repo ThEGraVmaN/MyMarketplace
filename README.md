@@ -1,16 +1,26 @@
-MyMarketplace v2.0.0 cleans up clutter across 13 major online shopping and classified platforms while letting you search them all from one place.
+MyMarketplace
 
-Key Features
+MyMarketplace removes feed clutter across 13 major online shopping and classified sites while letting you search all of them from a single popup.
 
-• Quick Search Launcher: Type an item once and open live searches across peer-to-peer marketplaces, local classifieds, and global retail sites in one click.
-• Ad & Junk Filtering: Hides sponsored listings, "results from further away," price-range bait, third-party marketplace sellers, and duplicate posts.
-• Keyword & Price Controls: Require specific words, block common spam terms ("ISO", "parts only", "case/box only"), filter by city, or set strict min/max prices and MOQ limits.
-• Newest-First Enforcement: Automatically enforces exact-match and newest-first sorting on supported sites.
-• 100% Local & Private: All settings and viewing history stay strictly on your device—zero accounts, tracking, or external servers.
+Highlights
 
-How to Install (Chrome, Brave, Edge)
+• Multi-Site Search: Enter your query once and launch live tabs across 13 local classifieds, peer-to-peer marketplaces, and retail sites in a single click.
+• Removes Feed Clutter: Filters out sponsored ads, distant filler results, third-party marketplace clutter, and duplicate listings.
+• Custom Keyword & Price Rules: Enforce required words, filter out unwanted spam terms, restrict results to chosen cities, or set strict price and minimum-order limits.
+• Chronological & Exact Sorting: Forces exact-match and newest-first sorting on supported platforms so fresh deals appear first.
+• 100% Local & Private: All settings and viewing logs stay strictly on your own machine—no accounts, tracking, or remote servers.
 
-1. Download MyMarketplace-v2.0.2.zip from the Releases page and extract it to a permanent folder on your computer. (Note: Modern Chrome and Brave block direct .crx drag-and-drop on Windows/macOS unless enterprise policies are enabled; the .crx is provided for Linux/custom setups.)
-2. Open chrome://extensions (or brave://extensions) in your browser.
-3. Toggle on Developer mode in the top-right corner.
-4. Click Load unpacked and select the extracted folder.
+Installation
+
+
+Option 1: One-Click Install (Chrome, Brave, Edge, Vivaldi)
+
+Install directly from the Chrome Web Store.
+https://chromewebstore.google.com/detail/mymarketplace/omnalhogndbdofmeffoikfcbealbnaea
+
+Option 2: Manual Install via GitHub Releases
+
+1. Download MyMarketplace-v2.0.2.zip from the Releases page and extract it into a permanent folder. (Modern Chromium browsers block direct .crx drag-and-drop on Windows and macOS unless enterprise policies are configured; MyMarketplace-v2.0.crx is included in Releases for Linux and custom setups.)
+2. Open chrome://extensions (or brave://extensions).
+3. Enable Developer mode in the top-right corner.
+4. Click Load unpacked and select your extracted folder.
