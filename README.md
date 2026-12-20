@@ -1,4 +1,4 @@
-MyMarketplace v2.0.1 cleans up clutter across 13 major online shopping and classified platforms while letting you search them all from one place.
+MyMarketplace v2.0.0 cleans up clutter across 13 major online shopping and classified platforms while letting you search them all from one place.
 
 Key Features
 
@@ -10,7 +10,7 @@ Key Features
 
 How to Install (Chrome, Brave, Edge)
 
-1. Download the .zip file below and extract it to a permanent folder on your computer. (Note: Modern Chrome and Brave block direct .crx drag-and-drop on Windows/macOS unless enterprise policies are enabled; the .crx is provided for Linux/custom setups.)
+1. Download MyMarketplace-v2.0.2.zip from the Releases page and extract it to a permanent folder on your computer. (Note: Modern Chrome and Brave block direct .crx drag-and-drop on Windows/macOS unless enterprise policies are enabled; the .crx is provided for Linux/custom setups.)
 2. Open chrome://extensions (or brave://extensions) in your browser.
 3. Toggle on Developer mode in the top-right corner.
 4. Click Load unpacked and select the extracted folder.
